@@ -1,6 +1,16 @@
 // =====================================================
 // AeroCy CRM — Supabase configuration
 // =====================================================
+// SECURITY: the anon key below is public, so the database alone protects the
+// leads. In Supabase, public.leads must have RLS enabled with:
+//   - anon:          INSERT only (the contact form). No SELECT, UPDATE or DELETE.
+//   - authenticated: SELECT and UPDATE only where auth.uid() = the owner's
+//                    user id (e.g. using (auth.uid() = '<owner-uuid>')), not
+//                    for every signed-in user.
+//   - No DELETE policy unless you need one.
+// Also turn OFF email sign-ups (Authentication > Providers > Email), so no
+// one else can create an account and sign in to the dashboard.
+// =====================================================
 // FILL THESE IN AFTER YOU CREATE YOUR SUPABASE PROJECT.
 // See CRM_SETUP.md in this folder for step-by-step.
 // =====================================================
